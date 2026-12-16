@@ -55,7 +55,6 @@ for (const f of flags.filter((x) => x.recheckBy)) {
   else if (d <= 7) console.warn(`warning: ${f.name} is due for a recheck in ${d} days (${f.recheckBy}); owner ${f.owner}`);
 }
 const off = flags.filter((f) => f.play && f.audience === "none");
-const leaderboardOff = flags.some((f) => f.name === "labs-leaderboard" && f.audience === "none");
 if (checkOnly) { console.log(`flags.json ok: ${flags.length} flags, ${off.length} play(s) off`); process.exit(0); }
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -64,7 +63,7 @@ fs.cpSync(path.join(root, "plays"), out, { recursive: true, filter: (src) => {
   if (rel === "flags.json") return false; // the records are for the team; the site does not need them
   return !off.some((f) => rel === f.play || rel.startsWith(f.play + path.sep));
 } });
-// The plays index loses the link of every play that is off (and the leaderboard link when it is off): the list is rendered from the records.
+// The plays index loses the link of every play that is off. (The Jev screener link is a separate system, not the leaderboard, and stays.)
 let html = fs.readFileSync(path.join(out, "index.html"), "utf8");
 const drop = (href) => {
   const re = new RegExp(`\\s*<li>\\s*<a [^>]*href="${href.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")}"[\\s\\S]*?</li>`, "g");
@@ -73,6 +72,5 @@ const drop = (href) => {
   if (before === html) throw new Error(`index.html has no list item for ${href}`);
 };
 for (const f of off) drop(`./${f.play}/`);
-if (leaderboardOff) drop("https://jev.matchstick.trading");
 fs.writeFileSync(path.join(out, "index.html"), html);
-console.log(`built ${path.relative(root, out)}: ${folders.length - off.length} of ${folders.length} plays${leaderboardOff ? ", leaderboard link off" : ""}`);
+console.log(`built ${path.relative(root, out)}: ${folders.length - off.length} of ${folders.length} plays`);
