@@ -1,13 +1,13 @@
 name: Deploy to Cloudflare Pages
 
 # labs.matchstick.trading is a direct-upload Pages project; this uploads plays/ on every push
-# to main. plays/ is the whole site, with no build step. Actions that see the API token are
+# to main. plays/ is the source; scripts/build-plays.mjs checks plays/flags.json and leaves out any play whose flag is off. Actions that see the API token are
 # pinned to full commit SHAs.
 
 on:
   push:
     branches: [main]
-    paths: ["plays/**", ".github/workflows/deploy.yml"]
+    paths: ["plays/**", "scripts/build-plays.mjs", ".github/workflows/deploy.yml"]
   workflow_dispatch:
 
 permissions:
@@ -34,8 +34,11 @@ jobs:
             echo "current=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.fresh.outputs.current == 'true'
+        name: Build the site from plays/ and the flag records (a play whose flag is off is left out)
+        run: node scripts/build-plays.mjs --out dist-plays
+      - if: steps.fresh.outputs.current == 'true'
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy plays --project-name=matchstick-labs --branch=main --commit-dirty=true
+          command: pages deploy dist-plays --project-name=matchstick-labs --branch=main --commit-dirty=true

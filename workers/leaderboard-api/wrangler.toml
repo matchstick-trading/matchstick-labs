@@ -8,6 +8,8 @@ database_name = "matchstick-labs-db"
 database_id = "73ea36be-1dfa-4f99-a6d2-c4f4d8777fbd"
 
 [vars]
+# Feature flag labs-leaderboard (plays/flags.json). Anything but "on" refuses submissions and returns an empty board.
+LEADERBOARD_ENABLED = "on"
 ALLOWED_ORIGINS = "https://labs.matchstick.trading,https://matchstick-labs.pages.dev"
 MAX_SCORE = "100000000"
 MAX_INITIALS_LEN = "4"
