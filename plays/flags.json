@@ -1,0 +1,191 @@
+[
+  {
+    "name": "play-tape-and-ladder",
+    "play": "tape-and-ladder",
+    "type": "release",
+    "kind": "unverified-claim",
+    "gates": "The Tape and Ladder play: its folder in the deployed site and its link on the plays index. Off: the folder is absent from the deploy, not just hidden.",
+    "audience": "free",
+    "default": "on",
+    "tiers": {
+      "free": "on",
+      "standard": "on",
+      "staff": "on"
+    },
+    "roadmap": null,
+    "decision": "",
+    "offTest": "scripts/build-plays.mjs --check: an off play is absent from the output",
+    "owner": "operator",
+    "guards": {
+      "kind": "claim",
+      "ref": "synthetic data only",
+      "href": "plays/tape-and-ladder/"
+    },
+    "why": "On: synthetic data and paper trades only, said on the play itself.",
+    "setOn": "2026-12-16",
+    "recheckBy": "2027-03-01",
+    "flipsWhen": "Any claim in the play stops being true, or the synthetic-only rule changes."
+  },
+  {
+    "name": "play-find-the-moment",
+    "play": "find-the-moment",
+    "type": "release",
+    "kind": "unverified-claim",
+    "gates": "The Find the Moment play: its folder in the deployed site and its link on the plays index. Off: the folder is absent from the deploy, not just hidden.",
+    "audience": "free",
+    "default": "on",
+    "tiers": {
+      "free": "on",
+      "standard": "on",
+      "staff": "on"
+    },
+    "roadmap": null,
+    "decision": "",
+    "offTest": "scripts/build-plays.mjs --check: an off play is absent from the output",
+    "owner": "operator",
+    "guards": {
+      "kind": "claim",
+      "ref": "made-up fixtures, labelled",
+      "href": "plays/find-the-moment/"
+    },
+    "why": "On: its fixtures are made up and the play says so.",
+    "setOn": "2026-12-16",
+    "recheckBy": "2027-03-01",
+    "flipsWhen": "A fixture is found to look like real market data, or a claim in the play needs a source."
+  },
+  {
+    "name": "play-backtest-autopsy",
+    "play": "backtest-autopsy",
+    "type": "release",
+    "kind": "unverified-claim",
+    "gates": "The Backtest Autopsy play: its folder in the deployed site and its link on the plays index. Off: the folder is absent from the deploy, not just hidden.",
+    "audience": "free",
+    "default": "on",
+    "tiers": {
+      "free": "on",
+      "standard": "on",
+      "staff": "on"
+    },
+    "roadmap": null,
+    "decision": "",
+    "offTest": "scripts/build-plays.mjs --check: an off play is absent from the output",
+    "owner": "operator",
+    "guards": {
+      "kind": "claim",
+      "ref": "made-up fixtures, no verdict on a real backtest",
+      "href": "plays/backtest-autopsy/"
+    },
+    "why": "On: fixtures and labels are made up; the word autopsy must not read as a verdict on a real backtest.",
+    "setOn": "2026-12-16",
+    "recheckBy": "2027-03-01",
+    "flipsWhen": "The play is read as judging a real backtest, or its wording changes."
+  },
+  {
+    "name": "play-market-data-incident-lab",
+    "play": "market-data-incident-lab",
+    "type": "release",
+    "kind": "unverified-claim",
+    "gates": "The Market Data Incident Lab play: its folder in the deployed site and its link on the plays index. Off: the folder is absent from the deploy, not just hidden.",
+    "audience": "free",
+    "default": "on",
+    "tiers": {
+      "free": "on",
+      "standard": "on",
+      "staff": "on"
+    },
+    "roadmap": null,
+    "decision": "",
+    "offTest": "scripts/build-plays.mjs --check: an off play is absent from the output",
+    "owner": "operator",
+    "guards": {
+      "kind": "claim",
+      "ref": "made-up incidents, labelled",
+      "href": "plays/market-data-incident-lab/"
+    },
+    "why": "On: made-up incidents, labelled synthetic.",
+    "setOn": "2026-12-16",
+    "recheckBy": "2027-03-01",
+    "flipsWhen": "An incident is found to copy a real, named event."
+  },
+  {
+    "name": "play-decision-boundary-lab",
+    "play": "decision-boundary-lab",
+    "type": "release",
+    "kind": "unverified-claim",
+    "gates": "The Decision Boundary Lab play: its folder in the deployed site and its link on the plays index. Off: the folder is absent from the deploy, not just hidden.",
+    "audience": "free",
+    "default": "on",
+    "tiers": {
+      "free": "on",
+      "standard": "on",
+      "staff": "on"
+    },
+    "roadmap": null,
+    "decision": "",
+    "offTest": "scripts/build-plays.mjs --check: an off play is absent from the output",
+    "owner": "operator",
+    "guards": {
+      "kind": "claim",
+      "ref": "made-up scenarios, labelled",
+      "href": "plays/decision-boundary-lab/"
+    },
+    "why": "On: made-up scenarios, labelled synthetic.",
+    "setOn": "2026-12-16",
+    "recheckBy": "2027-03-01",
+    "flipsWhen": "A scenario is found to use real data."
+  },
+  {
+    "name": "play-agent-intent-firewall",
+    "play": "agent-intent-firewall",
+    "type": "release",
+    "kind": "unverified-claim",
+    "gates": "The Agent Intent Firewall play: its folder in the deployed site and its link on the plays index. Off: the folder is absent from the deploy, not just hidden.",
+    "audience": "free",
+    "default": "on",
+    "tiers": {
+      "free": "on",
+      "standard": "on",
+      "staff": "on"
+    },
+    "roadmap": null,
+    "decision": "",
+    "offTest": "scripts/build-plays.mjs --check: an off play is absent from the output",
+    "owner": "operator",
+    "guards": {
+      "kind": "claim",
+      "ref": "a security claim to check before leaning on it",
+      "href": "plays/agent-intent-firewall/"
+    },
+    "why": "On: it makes a claim about agent security that has not been checked outside the play.",
+    "setOn": "2026-12-16",
+    "recheckBy": "2027-03-01",
+    "flipsWhen": "The claim is checked and kept or reworded, or the play is taken down."
+  },
+  {
+    "name": "labs-leaderboard",
+    "play": null,
+    "type": "ops",
+    "kind": "legal-unconfirmed",
+    "gates": "The leaderboard worker (jev.matchstick.trading): score submissions and the board. Off (LEADERBOARD_ENABLED not on): it refuses submissions and returns an empty board.",
+    "audience": "free",
+    "default": "on",
+    "tiers": {
+      "free": "on",
+      "standard": "on",
+      "staff": "on"
+    },
+    "roadmap": null,
+    "decision": "Live before flag records existed; kept on until the operator confirms. Public submissions carry up to four initials: a privacy and abuse question with no counsel item yet.",
+    "offTest": "workers/leaderboard-api: LEADERBOARD_ENABLED off refuses submissions and returns an empty board",
+    "owner": "operator",
+    "guards": {
+      "kind": "legal",
+      "ref": "public free-text initials: privacy and abuse",
+      "href": "workers/leaderboard-api/"
+    },
+    "why": "On: it shipped before there was a flag. Initials are free text from anyone, so it stays under watch.",
+    "setOn": "2026-12-16",
+    "recheckBy": "2027-02-01",
+    "flipsWhen": "The operator or counsel says the initials are a problem, or abuse shows up on the board."
+  }
+]

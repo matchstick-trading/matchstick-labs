@@ -40,6 +40,13 @@ export default {
       return withCors(env, request, new Response(null, { status: 204 }));
     }
 
+    // Feature flag labs-leaderboard (plays/flags.json): anything but "on" refuses submissions and returns an empty board, touching no data.
+    if (env.LEADERBOARD_ENABLED !== "on") {
+      if (request.method === "GET" && url.pathname === "/api/scores") return withCors(env, request, json({ ok: true, play: DEFAULT_PLAY, limit: 0, scores: [], enabled: false }, 200));
+      if (request.method === "GET" && url.pathname === "/api/qualify") return withCors(env, request, json({ ok: true, qualifies: false, cutoff: null, limit: 0, enabled: false }, 200));
+      return withCors(env, request, json({ ok: false, error: "The leaderboard is off" }, 503));
+    }
+
     try {
       if (request.method === "GET" && url.pathname === "/api/scores") {
         return withCors(env, request, await handleGetScores(env, url));
